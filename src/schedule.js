@@ -182,6 +182,24 @@ async function sendNotification({ body, footer, attempt = 0 }) {
     saveLastMessage({ ...data.result, body })
 
     if (!isEdit && data.result?.message_id) {
+      const unpinResponse = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/unpinAllChatMessages`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+          }),
+        }
+      )
+      const unpinData = await unpinResponse.json()
+
+      if (!unpinData.ok) {
+        console.warn(`⚠️ Unpinning messages failed: ${unpinData.description}`)
+      } else {
+        console.log("📌 Previous pinned messages unpinned.")
+      }
+
       const pinResponse = await fetch(
         `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/pinChatMessage`,
         {
