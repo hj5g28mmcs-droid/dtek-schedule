@@ -109,11 +109,11 @@ function generateScheduleText({ title, schedule }) {
     ? console.log(`🪫 Power shutdowns detected: ${title}.`)
     : console.log(`🔋 No power shutdowns: ${title}.`)
 
-  const periods = isShutdownsExists
-    ? schedule
-        .filter(({ power }) => !power)
-        .map(({ begin, end }) => `🪫 <code>${begin} — ${end}</code>`)
-    : schedule.map(({ begin, end }) => `🔋 <code>${begin} — ${end}</code>`)
+  const periods = schedule.map(({ begin, end, power }) =>
+    power
+      ? `🔋 <code>${begin} — ${end}</code>`
+      : `🪫 <code>${begin} — ${end}</code>`
+  )
 
   return [`<b>${title}:</b>`, ...periods].join("\n")
 }
