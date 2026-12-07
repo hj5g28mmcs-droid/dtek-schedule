@@ -23,8 +23,8 @@ export const PowerState = Object.freeze({
 })
 
 export const DayTitle = Object.freeze({
-  TODAY: "⚡️ Графік відключень на сьогодні",
-  TOMORROW: "🔮 Графік відключень на завтра",
+  TODAY: " Графік відключень на сьогодні",
+  TOMORROW: " Графік відключень на завтра",
 })
 
 export const hours = Array.from({ length: 24 }).map((_, i) => i)
